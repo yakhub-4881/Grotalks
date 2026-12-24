@@ -74,6 +74,12 @@ import ChatSession from "./pages/ChatSession";
 // Admin
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import V2Layout from "./pages/v2/V2Layout";
+import V2Home from "./pages/v2/V2Home";
+import V2Student from "./pages/v2/V2Student";
+import V2Alumni from "./pages/v2/V2Alumni";
+import V2Admin from "./pages/v2/V2Admin";
+import { V2DemoProvider } from "./lib/v2-demo-context";
 
 const queryClient = new QueryClient();
 
@@ -153,6 +159,21 @@ const App = () => (
             {/* Admin */}
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
+
+            {/* Version 2 stays isolated from every existing Version 1 route. */}
+            <Route
+              path="/v2"
+              element={
+                <V2DemoProvider>
+                  <V2Layout />
+                </V2DemoProvider>
+              }
+            >
+              <Route index element={<V2Home />} />
+              <Route path="student" element={<V2Student />} />
+              <Route path="alumni" element={<V2Alumni />} />
+              <Route path="admin" element={<V2Admin />} />
+            </Route>
             
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
