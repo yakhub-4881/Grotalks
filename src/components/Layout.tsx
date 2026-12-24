@@ -149,15 +149,6 @@ export const Layout = ({ children, showNav = true }: LayoutProps) => {
                       <DropdownMenuSeparator />
                     </>
                   )}
-                  <DropdownMenuItem onClick={() => navigate('/')} className="text-sm">
-                    <UserCircle className="mr-2 h-4 w-4" />
-                    Version 1 · Current platform
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => navigate('/v2')} className="text-sm">
-                    <Sparkles className="mr-2 h-4 w-4 text-primary" />
-                    Version 2 · Placement Outcome
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
                   <DropdownMenuLabel>📋 Screen Navigator</DropdownMenuLabel>
 
                   {screens.map((screen) => (
